@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "exchange-dashboard"
+version = "0.1.0"
+description = "Local single-user read-only crypto exchange and IBKR portfolio dashboard"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28.1,<0.29",
+  "PyYAML>=6.0.2,<7",
+  "keyring>=25.6,<26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "ruff>=0.11,<1"]
+
+[project.scripts]
+exchange-probe = "probes.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/app", "backend/probes"]
+
+[tool.uv]
+# Non-editable launches must rebuild when nested Python sources change.
+cache-keys = [{ file = "pyproject.toml" }, { file = "backend/**/*.py" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*.py" = ["S101", "S105", "S106"]

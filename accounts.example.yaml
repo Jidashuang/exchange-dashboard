@@ -1,0 +1,51 @@
+# No credentials here. Real accounts.yaml is ignored by Git.
+accounts:
+  - id: binance
+    exchange: binance
+    label: 币安
+    mode: unified
+    key_ref: keychain:exchange-dashboard/binance
+  - id: bitget-1
+    exchange: bitget
+    label: Bitget-1
+    mode: classic
+    key_ref: keychain:exchange-dashboard/bitget-1
+  - id: bitget-2
+    exchange: bitget
+    label: Bitget-2
+    mode: unified
+    key_ref: keychain:exchange-dashboard/bitget-2
+    # Optional: declare off-API holdings (e.g. Bitget Dual Investment rGOOGL) to price live via spot tickers.
+    # You can also manage these from the dashboard "补录持仓" modal (saved in private manual_holdings.yaml):
+    # manual_holdings:
+    #   - asset: rGOOGL
+    #     amount: "10.0"
+    #     label: 双币赢理财（Bitget 无公开 API）
+    #     settles_at: "2027-01-15T17:00:00+09:00"  # Auto-stops counting after settlement to prevent double-counting
+    #     strike_price: "285.0"
+  - id: bybit
+    exchange: bybit
+    label: Bybit
+    mode: unified
+    key_ref: keychain:exchange-dashboard/bybit
+  - id: gate
+    exchange: gate
+    label: Gate
+    mode: unified
+    key_ref: keychain:exchange-dashboard/gate
+  # Optional IBKR Flex Web Service v3 account (copy to accounts.yaml and see docs/ibkr-setup.md):
+  # - id: ibkr
+  #   exchange: ibkr
+  #   label: IBKR
+  #   mode: flex
+  #   key_ref: keychain:exchange-dashboard/ibkr
+
+settings:
+  timezone: Asia/Tokyo
+  snapshot_time: "00:00"
+  reconcile_tolerance: "0.005"
+  dust_threshold_usd: "0.11"
+  stablecoin_valuation: market
+
+# Phase 0 does not assume any coverage. Populate only after manual confirmation.
+coverage: {}
